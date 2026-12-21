@@ -1,0 +1,9 @@
+{
+  "name": "Cha-Bing",
+  "short_name": "Cha-Bing",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCFAF6",
+  "theme_color": "#3F6B4F",
+  "icons": []
+}
