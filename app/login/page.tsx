@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { createClient } from '@/lib/supabase';
+import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 
 export default function Login() {
@@ -15,19 +15,27 @@ export default function Login() {
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
+    setMessage('');
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
     if (error) setMessage(error.message);
-    else router.push('/');
+    else {
+      router.push('/');
+      router.refresh();
+    }
   }
 
   async function handleSignUp(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
+    setMessage('');
     const { error } = await supabase.auth.signUp({ email, password });
     setLoading(false);
     if (error) setMessage(error.message);
-    else setMessage('Check your email to confirm, then log in.');
+    else {
+      router.push('/');
+      router.refresh();
+    }
   }
 
   return (
